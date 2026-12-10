@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>J.A.R.V.I.S. // Simon</title>
+<meta name="claude:search" content="A dark, cyan sci-fi heads-up display styled after Iron Man's J.A.R.V.I.S. interface. It shows a glowing reactor core, radar, status bars, a system log and a voice input bar, built as a full-screen wall or phone display. Also known as a HUD or personal AI dashboard.">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020b12;color:#b9f8ff;font-family:Arial,Helvetica,sans-serif}
+body{background:radial-gradient(ellipse at 50% 43%,#062535 0%,#03141f 42%,#01070c 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#8beeff 0 1px,transparent 1.8px);background-size:113px 79px;opacity:.22}
+.screen{height:100%;padding:0 1.6vw 10px;display:grid;grid-template-rows:35px 1fr 118px 38px;gap:7px;position:relative}
+.top{display:grid;grid-template-columns:1fr 1.5fr 1fr;align-items:center;border-bottom:1px solid rgba(36,207,237,.18);font-size:8px;letter-spacing:.22em;color:#66b6c4}
+.topname{font-size:10px;letter-spacing:.28em;color:#c7faff;font-weight:bold}.topname span{color:#2fe7ff}
+.timeline{display:flex;justify-content:center;gap:5px}.tick{border:1px solid rgba(41,181,211,.25);padding:3px 5px;font-size:7px;color:#367f90}.tick.active{background:#23dff6;color:#00121b;box-shadow:0 0 12px #00dfff}
+.topright{text-align:right;font-size:8px;letter-spacing:.18em;color:#7bc5d0}
+.main{min-height:0;display:grid;grid-template-columns:17% 1fr 17%;gap:2.5%;align-items:stretch}
+.left,.right{display:flex;flex-direction:column;justify-content:space-between;min-height:0;padding:12px 0}
+.circles{display:flex;gap:9px}.circle{width:37px;height:37px;border:2px solid #22dff5;border-radius:50%;display:grid;place-items:center;font-size:8px;color:#c8fbff;box-shadow:0 0 9px #00c8e8,inset 0 0 8px #007d9b}
+.radar{width:min(100%,165px);aspect-ratio:1;border:1px solid rgba(35,206,233,.3);border-radius:50%;margin:16px auto 5px;position:relative;background:radial-gradient(circle,transparent 0 18%,rgba(0,200,230,.12) 19% 20%,transparent 21% 38%,rgba(0,200,230,.12) 39% 40%,transparent 41% 59%,rgba(0,200,230,.12) 60% 61%,transparent 62%)}
+.radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 78%,rgba(25,221,255,.35) 86%,transparent 94%);animation:spin 8s linear infinite}
+.radar:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(50,220,245,.25)}
+.radarline{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(50,220,245,.25)}
+.smallcap{font-size:7px;letter-spacing:.2em;color:#54a9b8}
+.bars{display:flex;flex-direction:column;gap:9px}.barhead{display:flex;justify-content:space-between;font-size:7px;letter-spacing:.12em;color:#7ac8d4;margin-bottom:3px}.bar{height:3px;background:rgba(28,138,164,.22)}.bar i{display:block;height:100%;background:#20dff6;box-shadow:0 0 7px #00dfff}
+.center{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
+.frame{position:absolute;inset:16% 25% 19%;pointer-events:none}.frame i{position:absolute;width:26px;height:26px;border-color:#24e5ff;border-style:solid;filter:drop-shadow(0 0 5px #00dfff)}
+.frame i:nth-child(1){top:0;left:0;border-width:2px 0 0 2px}.frame i:nth-child(2){top:0;right:0;border-width:2px 2px 0 0}.frame i:nth-child(3){bottom:0;left:0;border-width:0 0 2px 2px}.frame i:nth-child(4){bottom:0;right:0;border-width:0 2px 2px 0}
+.reactor{width:min(38vw,52vh);aspect-ratio:1;position:relative;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(42,219,245,.3)}.r1{inset:1%;border-style:dotted}.r2{inset:7%;border:2px dashed rgba(41,220,246,.7);animation:spin 32s linear infinite}.r3{inset:16%;border-color:rgba(45,204,238,.18)}.r4{inset:25%;border:2px solid rgba(51,220,248,.58);box-shadow:0 0 28px rgba(0,207,255,.15),inset 0 0 25px rgba(0,207,255,.1)}.r5{inset:34%;border-color:rgba(69,229,255,.65)}
+.arc{position:absolute;inset:7%;border-radius:50%;border:4px solid transparent;border-top-color:#d5fbff;border-right-color:rgba(50,222,255,.7);transform:rotate(22deg);filter:drop-shadow(0 0 5px #27eaff)}
+.core{width:46%;height:46%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(8,102,132,.56),rgba(2,17,28,.94) 70%);border:1px solid rgba(75,224,255,.5);box-shadow:0 0 45px rgba(0,198,255,.2),inset 0 0 25px rgba(0,203,255,.15)}
+.scan{font-size:clamp(9px,1vw,13px);letter-spacing:.35em;color:#31e5ff;margin-bottom:9px}.coretitle{font-size:clamp(20px,3vw,39px);font-weight:300;letter-spacing:.07em;color:#e0fcff;text-shadow:0 0 12px #49eaff}.coresub{font-size:7px;letter-spacing:.3em;color:#70bfcc;margin-top:10px}
+.actions{display:flex;gap:12px;margin-top:18px}.action{border:1px solid rgba(38,216,243,.48);background:rgba(2,25,37,.62);padding:11px 18px;font-size:10px;font-weight:bold;letter-spacing:.17em;color:#b9f8ff;box-shadow:inset 0 0 12px rgba(0,195,225,.06)}
+.hint{font-size:7px;letter-spacing:.25em;color:#367f8e;margin-top:8px}
+.gaugewrap{display:flex;justify-content:flex-end;margin-bottom:14px}.gauge{width:96px;height:96px;border:3px solid #26e5ff;border-radius:50%;box-shadow:0 0 14px rgba(0,222,255,.5),inset 0 0 12px rgba(0,222,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:center}.gauge b{font-size:27px;font-weight:400;color:#d7fbff}.gauge span{font-size:7px;letter-spacing:.22em;color:#68bdca}
+.panel{border:1px solid rgba(35,207,237,.32);background:rgba(1,20,30,.55);padding:10px 11px;position:relative}.panel:before{content:"";position:absolute;left:-1px;bottom:-1px;width:10px;height:10px;border-left:2px solid #20dff6;border-bottom:2px solid #20dff6}
+.paneltitle{font-size:9px;letter-spacing:.18em;color:#75d5e3;margin-bottom:9px}.module{font-size:10px;letter-spacing:.08em;color:#39899a;line-height:1.75}.module:before{content:"◉";margin-right:8px;color:#1bdcf5}.module.active{color:#d5faff;font-weight:bold}
+.log{border-top:1px solid rgba(36,207,237,.2);padding:8px 0 0;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}.logtitle{font-size:8px;letter-spacing:.2em;color:#5bc4d4;margin-bottom:5px}.logline{font-size:8px;line-height:1.5;letter-spacing:.08em;color:#4db7c7}
+.wave{position:absolute;right:2%;bottom:125px;width:18%;height:32px}.wave svg{width:100%;height:100%}.wave path{fill:none;stroke:#21e2f9;stroke-width:1.7;filter:drop-shadow(0 0 4px #00dfff)}
+.input{display:flex;gap:8px;align-items:center;border-top:1px solid rgba(36,207,237,.2);padding-top:7px}.input .mic,.input .send{border:1px solid rgba(38,216,243,.4);padding:8px 13px;color:#a8f4ff;font-size:10px}.placeholder{flex:1;border:1px solid rgba(38,216,243,.3);padding:9px 12px;color:#4e8996;font-size:9px;letter-spacing:.1em;background:rgba(1,15,23,.7)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.screen{padding:0 10px 7px;grid-template-rows:30px 1fr 90px 34px;gap:4px}.main{grid-template-columns:18% 1fr 19%;gap:2%}.left,.right{padding:8px 0}.circle{width:24px;height:24px;font-size:6px}.circles{gap:3px}.radar{width:100%;margin:12px auto 4px}.smallcap,.barhead{font-size:5px}.bars{gap:6px}.panel{padding:6px}.paneltitle{font-size:6px}.module{font-size:7px;line-height:1.65}.gauge{width:58px;height:58px}.gauge b{font-size:18px}.gauge span{font-size:5px}.reactor{width:min(39vw,43vh)}.frame{inset:18% 18% 18%}.action{padding:7px 9px;font-size:7px}.logline{font-size:7px}.wave{bottom:94px}}
+@media(prefers-reduced-motion:reduce){.radar:before,.r2{animation:none}}
+</style>
+<div class="screen">
+ <header class="top">
+  <div class="topname">SIMON <span>//</span> J.A.R.V.I.S.</div>
+  <div class="timeline"><span class="tick">01</span><span class="tick">02</span><span class="tick">03</span><span class="tick">04</span><span class="tick">05</span><span class="tick active">06</span><span class="tick">07</span><span class="tick">08</span><span class="tick">09</span><span class="tick">10</span><span class="tick">11</span><span class="tick">12</span></div>
+  <div class="topright">PERSONAL AI SYSTEM</div>
+ </header>
+ <main class="main">
+  <aside class="left">
+   <div>
+    <div class="circles"><div class="circle">AI</div><div class="circle">67</div><div class="circle">87</div><div class="circle">OK</div></div>
+    <div class="radar"><div class="radarline"></div></div>
+    <div class="smallcap">RADAR // INTERFACE GRID</div>
+   </div>
+   <div class="bars">
+    <div><div class="barhead"><span>CORE PROCESSING</span><span>83%</span></div><div class="bar"><i style="width:83%"></i></div></div>
+    <div><div class="barhead"><span>VOICE INTERFACE</span><span>84%</span></div><div class="bar"><i style="width:84%"></i></div></div>
+    <div><div class="barhead"><span>SYSTEM INTEGRITY</span><span>95%</span></div><div class="bar"><i style="width:95%"></i></div></div>
+   </div>
+  </aside>
+  <section class="center">
+   <div class="frame"><i></i><i></i><i></i><i></i></div>
+   <div class="reactor"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div><div class="ring r5"></div><div class="arc"></div><div class="core"><div class="scan">SCANNING</div><div class="coretitle">J.A.R.V.I.S.</div><div class="coresub">SIMON // PERSONAL AI</div></div></div>
+   <div class="actions"><div class="action">OPEN FILE</div><div class="action">SYSTEM LOG</div></div><div class="hint">TAP CORE TO TOGGLE STATUS</div>
+  </section>
+  <aside class="right">
+   <div class="gaugewrap"><div class="gauge"><b>86</b><span>INTEGRITY</span></div></div>
+   <div class="panel"><div class="paneltitle">PRIMARY ASSISTANT</div><div class="module active">CLAUDE</div><div class="module">J.A.R.V.I.S. CORE</div><div class="module">VOICE LINK</div></div>
+   <div class="panel"><div class="paneltitle">PERSONAL MODULES</div><div class="module active">SIMON</div><div class="module">QUICK COMMANDS</div><div class="module">DAILY CONTROL</div><div class="module">TACTICAL NOTES</div><div class="module">SYSTEM ACCESS</div></div>
+  </aside>
+ </main>
+ <section class="log"><div class="logtitle">J.A.R.V.I.S. SYSTEM LOG</div><div class="logline">&gt; PERSONAL INTERFACE INITIALIZED</div><div class="logline">&gt; CLAUDE DESIGNATED AS PRIMARY ASSISTANT</div><div class="logline">&gt; WALL DISPLAY CONFIGURATION LOADED</div><div class="logline">&gt; AWAITING USER COMMAND</div></section>
+ <div class="wave"><svg viewBox="0 0 300 36" preserveAspectRatio="none"><path d="M0 19 L18 19 L26 8 L36 29 L48 15 L58 19 L74 19 L84 5 L96 31 L109 16 L121 20 L137 19 L148 12 L159 25 L172 17 L185 19 L201 19 L211 7 L224 29 L238 15 L250 19 L267 19 L278 10 L289 25 L300 18"/></svg></div>
+ <div class="input"><div class="mic">◉</div><div class="placeholder">VOICE INTERFACE // CLAUDE READY IN BACKGROUND</div><div class="send">SEND</div></div>
+</div>
+
+</body></html>
